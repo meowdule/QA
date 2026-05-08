@@ -152,3 +152,69 @@
   font-size: 0.9375rem;
   line-height: 1.55;
 }
+
+/* Full refresh: report practice with clearer hierarchy */
+.report-page {
+  max-width: 54rem;
+}
+
+.report-page-title {
+  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+}
+
+.report-model {
+  border-style: solid;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface-soft) 100%
+  );
+}
+
+.report-model-title {
+  font-size: 1.05rem;
+}
+
+.report-form {
+  gap: 1rem;
+}
+
+.report-fieldset {
+  border-radius: 18px;
+  padding: 1.2rem 1.3rem;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface) 100%
+  );
+}
+
+.report-legend {
+  letter-spacing: -0.01em;
+}
+
+.report-textarea,
+.report-input {
+  min-height: 2.5rem;
+  border-radius: 10px;
+}
+
+.report-textarea:focus-visible,
+.report-input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.report-result {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-result-title {
+  font-size: 1.2rem;
+}
+
+.report-tag {
+  font-weight: 600;
+}

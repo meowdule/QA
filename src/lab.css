@@ -228,3 +228,77 @@
   font-size: 0.9375rem;
   color: var(--color-text-secondary);
 }
+
+/* Full refresh: lab page as product-grade training workspace */
+.lab-root {
+  max-width: 54rem;
+}
+
+.lab-title {
+  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+}
+
+.lab-lead {
+  color: var(--color-text-secondary);
+}
+
+.lab-card {
+  padding: 1.3rem 1.4rem;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface) 100%
+  );
+}
+
+.lab-section-title {
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+}
+
+.lab-field input {
+  min-height: 2.5rem;
+  border-radius: 10px;
+}
+
+.lab-field input:focus-visible,
+.lab-grade-check input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.lab-feedback,
+.lab-banner {
+  border-radius: var(--radius-md);
+}
+
+.lab-telemetry {
+  border-radius: var(--radius-md);
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.55rem;
+}
+
+.lab-pick-list {
+  gap: 0.9rem;
+}
+
+.lab-pick-link {
+  border-radius: 18px;
+  background: linear-gradient(
+    170deg,
+    var(--color-surface) 0%,
+    var(--color-surface-raised) 100%
+  );
+}
+
+.lab-pick-link:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.lab-pick-title {
+  font-size: 1.08rem;
+}

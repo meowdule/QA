@@ -184,3 +184,84 @@
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+
+/* Full refresh: glossary page surfaces and hierarchy */
+.glossary-page,
+.glossary-term-page {
+  max-width: 56rem;
+}
+
+.glossary-title,
+.glossary-term-title {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.glossary-search {
+  margin: 1.35rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.glossary-search-input {
+  min-height: 2.5rem;
+  border-radius: 10px;
+}
+
+.glossary-tags {
+  margin-bottom: 1.2rem;
+}
+
+.glossary-tag {
+  padding: 0.36rem 0.74rem;
+  font-weight: 600;
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.glossary-tag:hover {
+  border-color: var(--color-primary);
+  color: var(--color-link);
+}
+
+.glossary-tag--active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.glossary-list {
+  gap: 0.9rem;
+}
+
+.glossary-card-link {
+  border-radius: 18px;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(
+    170deg,
+    var(--color-surface) 0%,
+    var(--color-surface-raised) 100%
+  );
+}
+
+.glossary-card-link:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.glossary-card-title {
+  font-size: 1.12rem;
+}
+
+.glossary-card-tags {
+  margin-top: 0.2rem;
+}
+
+.glossary-chip {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
