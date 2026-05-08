@@ -1,0 +1,147 @@
+/* Bug report practice (Phase 5) */
+
+.report-page {
+  max-width: 42rem;
+}
+
+.report-page-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.45rem;
+}
+
+.report-toolbar {
+  margin: 1rem 0;
+}
+
+.report-model {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px dashed #94a3b8;
+  background: #f8fafc;
+}
+
+.report-model-title {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+}
+
+.report-model-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.report-fieldset {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.report-legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.report-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.report-label:first-of-type {
+  margin-top: 0.35rem;
+}
+
+.report-label-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.report-textarea,
+.report-input {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  line-height: 1.45;
+}
+
+.report-textarea {
+  resize: vertical;
+  min-height: 4rem;
+}
+
+.report-textarea--tall {
+  min-height: 8rem;
+}
+
+.report-result {
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.report-result-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.report-result--ok {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: #065f46;
+}
+
+.report-result--fail {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.report-result-tags-intro {
+  margin: 0.75rem 0 0.35rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.report-tag-list {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.report-tag-list li {
+  margin-bottom: 0.25rem;
+}
+
+.report-tag {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.8125rem;
+}
+
+.report-hint-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #7f1d1d;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}

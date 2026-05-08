@@ -1,0 +1,178 @@
+/* Glossary (Phase 6) */
+
+.glossary-page {
+  max-width: 44rem;
+}
+
+.glossary-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.45rem;
+}
+
+.glossary-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1.25rem 0;
+}
+
+.glossary-search-label {
+  flex: 1;
+  min-width: min(100%, 16rem);
+}
+
+.glossary-search-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.glossary-search-btn {
+  flex-shrink: 0;
+}
+
+.glossary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.glossary-tags-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 0.25rem;
+}
+
+.glossary-tag {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.8125rem;
+  color: #334155;
+  text-decoration: none;
+}
+
+.glossary-tag:hover {
+  border-color: #94a3b8;
+}
+
+.glossary-tag--active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.glossary-count {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.glossary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.glossary-card {
+  margin: 0;
+}
+
+.glossary-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.glossary-card-link:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.06);
+}
+
+.glossary-card-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.glossary-card-meta {
+  font-size: 0.8125rem;
+  color: #64748b;
+  font-family: ui-monospace, monospace;
+}
+
+.glossary-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.glossary-chip {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.glossary-chip--link {
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.glossary-chip--link:hover {
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+}
+
+.glossary-empty {
+  color: #64748b;
+  margin-top: 1rem;
+}
+
+.glossary-term-page {
+  max-width: 44rem;
+}
+
+.glossary-term-head {
+  margin-bottom: 1.25rem;
+}
+
+.glossary-term-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+}
+
+.glossary-term-slug {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.glossary-term-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
