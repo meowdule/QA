@@ -1,4 +1,4 @@
-/* Design system: edtech-style light / dark */
+/* Design system: Naver-inspired learning UI */
 
 html[data-theme='light'] {
   color-scheme: light;
@@ -6,26 +6,26 @@ html[data-theme='light'] {
   --font-sans:
     'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-page: #f5f7fb;
+  --color-page: #f4f6f8;
   --color-surface: #ffffff;
   --color-surface-raised: #fcfdff;
-  --color-surface-soft: #f1f5ff;
+  --color-surface-soft: #f2f5f7;
 
   --color-text: #0f172a;
   --color-body: #334155;
   --color-text-secondary: #475569;
   --color-text-muted: #64748b;
 
-  --color-border: #dbe2f0;
-  --color-border-strong: #c3cee3;
+  --color-border: #d9dee5;
+  --color-border-strong: #c5ccd8;
 
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-primary-soft: #e8edff;
-  --color-primary-glow: rgb(79 70 229 / 0.14);
+  --color-primary: #03c75a;
+  --color-primary-hover: #02b350;
+  --color-primary-soft: #e8f8ef;
+  --color-primary-glow: rgb(3 199 90 / 0.18);
 
-  --color-link: #3b82f6;
-  --color-link-hover: #2563eb;
+  --color-link: #038c40;
+  --color-link-hover: #027638;
 
   --color-success: #15803d;
   --color-success-soft: #ecfdf5;
@@ -48,41 +48,41 @@ html[data-theme='light'] {
   --color-feedback-bad-bg: #fffbeb;
   --color-feedback-bad-text: #78350f;
 
-  --color-callout-text: #3730a3;
+  --color-callout-text: #0f5132;
 
   --md-pre-bg: linear-gradient(165deg, #1c1c1f 0%, #0c0c0e 100%);
   --md-pre-fg: #e4e4e7;
   --md-pre-border: rgb(255 255 255 / 0.08);
 
-  --quiz-top-accent: linear-gradient(90deg, #4f46e5, #3b82f6, #06b6d4);
-  --quiz-submit-bg: linear-gradient(135deg, #4f46e5 0%, #6366f1 48%, #0ea5e9 100%);
+  --quiz-top-accent: linear-gradient(90deg, #03c75a, #16a34a, #22c55e);
+  --quiz-submit-bg: linear-gradient(135deg, #03c75a 0%, #16a34a 55%, #22c55e 100%);
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 999px;
 
-  --shadow-xs: 0 1px 3px rgb(15 23 42 / 0.06);
-  --shadow-sm: 0 4px 12px rgb(15 23 42 / 0.08);
-  --shadow-md: 0 12px 28px rgb(15 23 42 / 0.1);
-  --shadow-lg: 0 24px 56px rgb(15 23 42 / 0.14);
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 2px 8px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 10px 24px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 20px 46px rgb(15 23 42 / 0.1);
 
-  --header-bg: rgb(255 255 255 / 0.92);
-  --header-blur: blur(10px) saturate(1.2);
-  --header-border: rgb(59 130 246 / 0.14);
-  --header-shadow: 0 8px 24px rgb(15 23 42 / 0.05);
+  --header-bg: rgb(255 255 255 / 0.95);
+  --header-blur: blur(8px) saturate(1.05);
+  --header-border: rgb(3 199 90 / 0.2);
+  --header-shadow: 0 6px 16px rgb(15 23 42 / 0.04);
   --header-brand: var(--color-text);
   --header-link: #334155;
   --header-link-hover: var(--color-text);
   --header-link-bg: transparent;
-  --header-link-bg-hover: rgb(79 70 229 / 0.1);
+  --header-link-bg-hover: rgb(3 199 90 / 0.1);
 
-  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px rgb(79 70 229 / 0.35);
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px rgb(3 199 90 / 0.35);
 
-  --tutorial-results-bg: linear-gradient(135deg, #f8fafc 0%, #e8edff 100%);
+  --tutorial-results-bg: linear-gradient(135deg, #f7faf8 0%, #e8f8ef 100%);
 
   --color-btn-primary-text: #ffffff;
-  --color-btn-primary-shadow: rgb(109 40 217 / 0.35);
+  --color-btn-primary-shadow: rgb(3 199 90 / 0.34);
 }
 
 html[data-theme='dark'] {
@@ -104,13 +104,13 @@ html[data-theme='dark'] {
   --color-border: #24324d;
   --color-border-strong: #334768;
 
-  --color-primary: #818cf8;
-  --color-primary-hover: #a5b4fc;
-  --color-primary-soft: rgb(99 102 241 / 0.22);
-  --color-primary-glow: rgb(129 140 248 / 0.2);
+  --color-primary: #22c55e;
+  --color-primary-hover: #4ade80;
+  --color-primary-soft: rgb(34 197 94 / 0.22);
+  --color-primary-glow: rgb(34 197 94 / 0.22);
 
-  --color-link: #93c5fd;
-  --color-link-hover: #bfdbfe;
+  --color-link: #86efac;
+  --color-link-hover: #bbf7d0;
 
   --color-success: #4ade80;
   --color-success-soft: rgb(34 197 94 / 0.12);
@@ -133,14 +133,14 @@ html[data-theme='dark'] {
   --color-feedback-bad-bg: rgb(251 191 36 / 0.1);
   --color-feedback-bad-text: #fcd34d;
 
-  --color-callout-text: #c7d2fe;
+  --color-callout-text: #bbf7d0;
 
   --md-pre-bg: linear-gradient(165deg, #27272a 0%, #18181b 100%);
   --md-pre-fg: #e4e4e7;
   --md-pre-border: rgb(255 255 255 / 0.06);
 
-  --quiz-top-accent: linear-gradient(90deg, #818cf8, #60a5fa, #22d3ee);
-  --quiz-submit-bg: linear-gradient(135deg, #6366f1 0%, #818cf8 48%, #38bdf8 100%);
+  --quiz-top-accent: linear-gradient(90deg, #22c55e, #16a34a, #4ade80);
+  --quiz-submit-bg: linear-gradient(135deg, #16a34a 0%, #22c55e 55%, #4ade80 100%);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -154,20 +154,20 @@ html[data-theme='dark'] {
 
   --header-bg: rgb(11 17 32 / 0.86);
   --header-blur: blur(10px) saturate(1.2);
-  --header-border: rgb(129 140 248 / 0.24);
+  --header-border: rgb(34 197 94 / 0.28);
   --header-shadow: 0 10px 26px rgb(2 6 23 / 0.42);
   --header-brand: var(--color-text);
   --header-link: var(--color-text-secondary);
   --header-link-hover: var(--color-text);
   --header-link-bg: transparent;
-  --header-link-bg-hover: rgb(129 140 248 / 0.2);
+  --header-link-bg-hover: rgb(34 197 94 / 0.18);
 
-  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px rgb(129 140 248 / 0.4);
+  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px rgb(34 197 94 / 0.42);
 
-  --tutorial-results-bg: linear-gradient(135deg, #16233a 0%, rgb(99 102 241 / 0.2) 100%);
+  --tutorial-results-bg: linear-gradient(135deg, #16233a 0%, rgb(34 197 94 / 0.2) 100%);
 
   --color-btn-primary-text: #fafafa;
-  --color-btn-primary-shadow: rgb(167 139 250 / 0.4);
+  --color-btn-primary-shadow: rgb(34 197 94 / 0.38);
 }
 
 * {
@@ -194,7 +194,7 @@ body {
 
 html[data-theme='dark'] body {
   background-image:
-    radial-gradient(ellipse 75% 48% at 18% -12%, rgb(99 102 241 / 0.24), transparent 56%),
+    radial-gradient(ellipse 75% 48% at 18% -12%, rgb(34 197 94 / 0.2), transparent 56%),
     radial-gradient(ellipse 40% 28% at 95% -8%, rgb(56 189 248 / 0.1), transparent 48%);
 }
 

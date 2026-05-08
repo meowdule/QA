@@ -977,6 +977,7 @@
   font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  color: #00a845;
 }
 
 .nav {
@@ -987,11 +988,13 @@
   font-size: 0.84rem;
   font-weight: 600;
   padding: 0.46rem 0.82rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .nav-link:hover {
-  border-color: var(--header-border);
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
 }
 
 .main {
@@ -1057,13 +1060,9 @@
 
 .course-card-link,
 .chapter-card-link {
-  border-radius: 18px;
+  border-radius: 14px;
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    170deg,
-    var(--color-surface) 0%,
-    var(--color-surface-raised) 100%
-  );
+  background: var(--color-surface);
 }
 
 .course-card-link:hover,
@@ -1082,12 +1081,8 @@
 .lesson-header {
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(
-    180deg,
-    var(--color-surface-raised) 0%,
-    var(--color-surface) 100%
-  );
+  border-radius: 14px;
+  background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1095,7 +1090,7 @@
   margin-top: 1rem;
   padding: 1.2rem 1.25rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: 14px;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -1121,8 +1116,8 @@
 }
 
 .quiz-panel {
-  border-radius: 18px;
-  box-shadow: var(--shadow-lg);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
 }
 
 .quiz-panel-title {
@@ -1154,5 +1149,156 @@
 
   .sidebar {
     position: static;
+  }
+}
+
+/* Layout restructure: reduce vertical stacking */
+.home-layout {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.home-hero {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1rem;
+}
+
+.home-panel {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-panel h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.home-link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.home-link-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface-raised);
+}
+
+.home-link-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-link-card span {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.home-panel--stats {
+  background: var(--color-surface-raised);
+}
+
+.home-stats {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.home-stats div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.home-stats dt {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.home-stats dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.home-note {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.9rem;
+}
+
+.courses-layout,
+.course-overview-layout,
+.about-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.course-overview-hero,
+.about-card {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.course-overview-meta p {
+  margin: 0.55rem 0 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.about-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.about-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-link-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 }

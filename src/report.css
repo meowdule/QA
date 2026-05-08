@@ -177,7 +177,24 @@
 }
 
 .report-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.report-form > .report-fieldset:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.report-form > .quiz-submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .report-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 .report-fieldset {

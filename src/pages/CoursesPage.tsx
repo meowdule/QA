@@ -5,9 +5,9 @@ export function CoursesPage() {
   const courses = listCourses();
 
   return (
-    <>
+    <div className="courses-layout">
       <h1>코스</h1>
-      <p className="lead">학습할 코스를 선택하세요.</p>
+      <p className="lead">학습할 코스를 선택하고 챕터 단위로 진행하세요.</p>
       <ul className="course-list">
         {courses.map((course) => (
           <li key={course.id} className="course-card">
@@ -22,6 +22,6 @@ export function CoursesPage() {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
