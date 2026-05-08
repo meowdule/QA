@@ -1,20 +1,224 @@
-:root {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color: #0f172a;
-  background-color: #f8fafc;
+/* Design system: light / dark (html[data-theme]) — 참고: Linear, Vercel, shadcn 톤 */
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --font-sans:
+    'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-page: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-raised: #fafafa;
+  --color-surface-soft: #f4f4f5;
+
+  --color-text: #0a0a0a;
+  --color-body: #404040;
+  --color-text-secondary: #525252;
+  --color-text-muted: #737373;
+
+  --color-border: #e5e5e5;
+  --color-border-strong: #d4d4d4;
+
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-primary-soft: #ede9fe;
+  --color-primary-glow: rgb(109 40 217 / 0.12);
+
+  --color-link: #6d28d9;
+  --color-link-hover: #5b21b6;
+
+  --color-success: #15803d;
+  --color-success-soft: #ecfdf5;
+  --color-success-border: #bbf7d0;
+
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  --color-quiz-correct-bg: #ecfdf5;
+  --color-quiz-correct-border: #86efac;
+  --color-quiz-wrong-bg: #fff7ed;
+  --color-quiz-wrong-border: #fdba74;
+
+  --color-feedback-ok-bg: #ecfdf5;
+  --color-feedback-ok-text: #14532d;
+  --color-feedback-bad-bg: #fffbeb;
+  --color-feedback-bad-text: #78350f;
+
+  --color-callout-text: #4c1d95;
+
+  --md-pre-bg: linear-gradient(165deg, #1c1c1f 0%, #0c0c0e 100%);
+  --md-pre-fg: #e4e4e7;
+  --md-pre-border: rgb(255 255 255 / 0.08);
+
+  --quiz-top-accent: linear-gradient(90deg, #6d28d9, #2563eb, #0891b2);
+  --quiz-submit-bg: linear-gradient(135deg, #6d28d9 0%, #6366f1 48%, #0891b2 100%);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 8px 30px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.1);
+
+  --header-bg: rgb(255 255 255 / 0.75);
+  --header-blur: blur(16px) saturate(1.8);
+  --header-border: rgb(0 0 0 / 0.07);
+  --header-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
+  --header-brand: var(--color-text);
+  --header-link: var(--color-text-secondary);
+  --header-link-hover: var(--color-text);
+  --header-link-bg: transparent;
+  --header-link-bg-hover: rgb(0 0 0 / 0.05);
+
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary);
+
+  --tutorial-results-bg: linear-gradient(135deg, #fafafa 0%, #ede9fe 100%);
+
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-shadow: rgb(109 40 217 / 0.35);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --font-sans:
+    'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-page: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-raised: #1a1a1a;
+  --color-surface-soft: #1f1f1f;
+
+  --color-text: #fafafa;
+  --color-body: #d4d4d4;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
+
+  --color-border: #262626;
+  --color-border-strong: #404040;
+
+  --color-primary: #a78bfa;
+  --color-primary-hover: #c4b5fd;
+  --color-primary-soft: rgb(109 40 217 / 0.25);
+  --color-primary-glow: rgb(167 139 250 / 0.12);
+
+  --color-link: #a78bfa;
+  --color-link-hover: #c4b5fd;
+
+  --color-success: #4ade80;
+  --color-success-soft: rgb(34 197 94 / 0.12);
+  --color-success-border: rgb(74 222 128 / 0.35);
+
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgb(251 191 36 / 0.1);
+
+  --color-danger: #f87171;
+  --color-danger-soft: rgb(248 113 113 / 0.12);
+  --color-danger-border: rgb(248 113 113 / 0.35);
+
+  --color-quiz-correct-bg: rgb(34 197 94 / 0.12);
+  --color-quiz-correct-border: rgb(74 222 128 / 0.4);
+  --color-quiz-wrong-bg: rgb(251 146 60 / 0.12);
+  --color-quiz-wrong-border: rgb(251 146 60 / 0.4);
+
+  --color-feedback-ok-bg: rgb(34 197 94 / 0.12);
+  --color-feedback-ok-text: #86efac;
+  --color-feedback-bad-bg: rgb(251 191 36 / 0.1);
+  --color-feedback-bad-text: #fcd34d;
+
+  --color-callout-text: #ddd6fe;
+
+  --md-pre-bg: linear-gradient(165deg, #27272a 0%, #18181b 100%);
+  --md-pre-fg: #e4e4e7;
+  --md-pre-border: rgb(255 255 255 / 0.06);
+
+  --quiz-top-accent: linear-gradient(90deg, #a78bfa, #60a5fa, #22d3ee);
+  --quiz-submit-bg: linear-gradient(135deg, #a78bfa 0%, #818cf8 48%, #22d3ee 100%);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 2px 12px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 12px 40px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 24px 56px rgb(0 0 0 / 0.55);
+
+  --header-bg: rgb(10 10 10 / 0.72);
+  --header-blur: blur(16px) saturate(1.6);
+  --header-border: rgb(255 255 255 / 0.09);
+  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.05);
+  --header-brand: var(--color-text);
+  --header-link: var(--color-text-secondary);
+  --header-link-hover: var(--color-text);
+  --header-link-bg: transparent;
+  --header-link-bg-hover: rgb(255 255 255 / 0.06);
+
+  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px var(--color-primary);
+
+  --tutorial-results-bg: linear-gradient(135deg, #1a1a1a 0%, rgb(109 40 217 / 0.15) 100%);
+
+  --color-btn-primary-text: #fafafa;
+  --color-btn-primary-shadow: rgb(167 139 250 / 0.4);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-page);
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      var(--color-primary-glow),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 100% 0%,
+      rgb(14 165 233 / 0.06),
+      transparent 50%
+    );
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme='dark'] body {
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 50% -15%,
+      rgb(109 40 217 / 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 35% 25% at 100% 0%,
+      rgb(56 189 248 / 0.08),
+      transparent 45%
+    );
 }
 
 a {
-  color: #2563eb;
+  color: var(--color-link);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-link-hover);
 }

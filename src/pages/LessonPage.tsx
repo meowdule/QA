@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { LessonMarkdown } from '../components/LessonMarkdown.tsx';
 import { McqQuizSet } from '../components/McqQuizSet.tsx';
@@ -15,6 +16,16 @@ import {
   markLessonManualComplete,
   recordLessonQuizAttempt,
 } from '../progress/storage.ts';
+import { ServiceTutorialOverlay } from '../tutorial/ServiceTutorialOverlay.tsx';
+import {
+  SERVICE_INTRO_LESSON_ID,
+  SERVICE_INTRO_STORAGE_KEY,
+} from '../tutorial/serviceIntroConstants.ts';
+
+function readServiceIntroDone(): boolean {
+  if (typeof window === 'undefined') return true;
+  return window.localStorage.getItem(SERVICE_INTRO_STORAGE_KEY) === '1';
+}
 
 export function LessonPage() {
   useProgressRevision();
@@ -22,6 +33,13 @@ export function LessonPage() {
     courseId: string;
     lessonId: string;
   }>();
+  const [serviceIntroDone, setServiceIntroDone] = useState(readServiceIntroDone);
+  const [quizSubmittedForTutorial, setQuizSubmittedForTutorial] = useState(false);
+
+  useEffect(() => {
+    setQuizSubmittedForTutorial(false);
+  }, [lessonId]);
+
   const resolved =
     courseId && lessonId ? getLesson(courseId, lessonId) : undefined;
 
@@ -33,6 +51,11 @@ export function LessonPage() {
   const quizSet = lesson.quizRef
     ? getLessonQuizSet(lesson.quizRef)
     : undefined;
+
+  const isServiceIntroLesson = lesson.id === SERVICE_INTRO_LESSON_ID;
+
+  const showServiceTutorial =
+    isServiceIntroLesson && Boolean(quizSet) && !serviceIntroDone;
 
   const unlocked = isLessonUnlocked(course, lesson.id);
   const prev = getPreviousLesson(course, lesson.id);
@@ -97,11 +120,29 @@ export function LessonPage() {
           ) : null}
         </header>
         <LessonMarkdown markdown={lesson.body} />
+        {showServiceTutorial && quizSet ? (
+          <ServiceTutorialOverlay
+            quizId={lesson.quizRef!}
+            questionIds={quizSet.questions.map((q) => q.id)}
+            quizSubmitted={quizSubmittedForTutorial}
+            onComplete={() => {
+              window.localStorage.setItem(SERVICE_INTRO_STORAGE_KEY, '1');
+              setServiceIntroDone(true);
+            }}
+          />
+        ) : null}
         {quizSet ? (
           <McqQuizSet
             quiz={quizSet}
             heading="소단원 복습"
+            tutorialQuizId={
+              showServiceTutorial && lesson.quizRef ? lesson.quizRef : undefined
+            }
+            onSubmittedChange={
+              showServiceTutorial ? setQuizSubmittedForTutorial : undefined
+            }
             onGraded={({ correct, total }) => {
+              if (isServiceIntroLesson && !serviceIntroDone) return;
               recordLessonQuizAttempt(course.id, lesson.id, correct, total);
             }}
           />

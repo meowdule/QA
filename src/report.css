@@ -7,6 +7,9 @@
 .report-page-title {
   margin: 0 0 0.5rem;
   font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text, #0f172a);
 }
 
 .report-toolbar {
@@ -16,9 +19,9 @@
 .report-model {
   margin-bottom: 1.25rem;
   padding: 1rem 1.15rem;
-  border-radius: 10px;
-  border: 1px dashed #94a3b8;
-  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-surface-soft);
 }
 
 .report-model-title {
@@ -31,7 +34,7 @@
   white-space: pre-wrap;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #334155;
+  color: var(--color-body);
 }
 
 .report-form {
@@ -42,17 +45,18 @@
 
 .report-fieldset {
   margin: 0;
-  padding: 1rem 1.1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #fff;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--color-surface, #fff);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgb(15 23 42 / 0.06));
 }
 
 .report-legend {
   padding: 0 0.35rem;
   font-weight: 700;
   font-size: 1rem;
-  color: #0f172a;
+  color: var(--color-text);
 }
 
 .report-label {
@@ -69,18 +73,20 @@
 .report-label-text {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--color-text-secondary);
 }
 
 .report-textarea,
 .report-input {
   width: 100%;
   padding: 0.55rem 0.65rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 0.9375rem;
   font-family: inherit;
   line-height: 1.45;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .report-textarea {
@@ -95,8 +101,8 @@
 .report-result {
   margin-top: 1.5rem;
   padding: 1rem 1.15rem;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
 }
 
 .report-result-title {
@@ -105,15 +111,15 @@
 }
 
 .report-result--ok {
-  background: #ecfdf5;
-  border-color: #bbf7d0;
-  color: #065f46;
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  color: var(--color-feedback-ok-text);
 }
 
 .report-result--fail {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
 }
 
 .report-result-tags-intro {
@@ -133,15 +139,16 @@
 
 .report-tag {
   padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  background: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   font-size: 0.8125rem;
 }
 
 .report-hint-list {
   margin: 0;
   padding-left: 1.25rem;
-  color: #7f1d1d;
+  color: var(--color-danger);
   font-size: 0.9375rem;
   line-height: 1.55;
 }

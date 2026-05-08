@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { QuizSet } from '../types/quiz.ts';
@@ -7,13 +7,23 @@ interface McqQuizSetProps {
   quiz: QuizSet;
   /** 접근성·표시용 섹션 제목 */
   heading?: string;
+  /** 서비스 튜토리얼 등: DOM 타겟용 키 접두사 */
+  tutorialQuizId?: string;
+  /** 제출 여부 변경 시(채점 성공 시 true) */
+  onSubmittedChange?: (submitted: boolean) => void;
   /** 채점 직후(제출 성공 시 한 번). 재풀기 전까지 동일 결과 유지 */
   onGraded?: (result: { correct: number; total: number }) => void;
+}
+
+function tutorialKey(quizId: string, suffix: string): string {
+  return `service:quiz:${quizId}:${suffix}`;
 }
 
 export function McqQuizSet({
   quiz,
   heading = '복습 퀴즈',
+  tutorialQuizId,
+  onSubmittedChange,
   onGraded,
 }: McqQuizSetProps) {
   const initialChoices = useMemo(() => {
@@ -27,6 +37,10 @@ export function McqQuizSet({
   );
   const [submitted, setSubmitted] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+
+  useEffect(() => {
+    onSubmittedChange?.(submitted);
+  }, [submitted, onSubmittedChange]);
 
   function handlePick(questionId: string, choiceIndex: number) {
     if (submitted) return;
@@ -96,7 +110,17 @@ export function McqQuizSet({
                 <legend className="quiz-legend">
                   문항 {idx + 1}. {q.prompt}
                 </legend>
-                <div className="quiz-choices">
+                <div
+                  className="quiz-choices"
+                  {...(tutorialQuizId
+                    ? {
+                        'data-tutorial-key': tutorialKey(
+                          tutorialQuizId,
+                          `q:${q.id}:choices`,
+                        ),
+                      }
+                    : {})}
+                >
                   {q.choices.map((label, choiceIdx) => {
                     const selected = picked === choiceIdx;
                     let toneClass = 'quiz-choice';
@@ -144,9 +168,27 @@ export function McqQuizSet({
         })}
       </ol>
 
+      {submitted && tutorialQuizId ? (
+        <div
+          className="tutorial-quiz-results"
+          data-tutorial-key={tutorialKey(tutorialQuizId, 'results')}
+        >
+          <p className="tutorial-quiz-results-lead" role="status">
+            아래 각 문항에 정오 표시와 해설이 나옵니다. 상단에 요약 점수도 확인하세요.
+          </p>
+        </div>
+      ) : null}
+
       <div className="quiz-actions">
         {!submitted ? (
-          <button type="button" className="quiz-submit" onClick={handleSubmit}>
+          <button
+            type="button"
+            className="quiz-submit"
+            onClick={handleSubmit}
+            {...(tutorialQuizId
+              ? { 'data-tutorial-key': tutorialKey(tutorialQuizId, 'submit') }
+              : {})}
+          >
             제출하고 채점하기
           </button>
         ) : (
